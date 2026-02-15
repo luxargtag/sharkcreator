@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shark Content Creators • Join The Elite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --ocean-deep: #001f3f;
+        --ocean-mid: #0a4d7d;
+        --ocean-bright: #1e88e5;
+        --shark-silver: #c9d6df;
+        --foam-white: #f0f4f8;
+        --blood-red: #ff3366;
+        --neon-cyan: #00ffff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Outfit', sans-serif;
+        background: var(--ocean-deep);
+        color: var(--foam-white);
+        overflow-x: hidden;
+        min-height: 100vh;
+    }
+
+    /* Animated water background */
+    .water-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: 
+            linear-gradient(180deg, 
+                var(--ocean-deep) 0%, 
+                var(--ocean-mid) 50%, 
+                var(--ocean-deep) 100%);
+    }
+
+    .water-bg::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 300%;
+        height: 100%;
+        background: 
+            radial-gradient(ellipse at 30% 40%, rgba(30, 136, 229, 0.15) 0%, transparent 50%),
+            radial-gradient(ellipse at 70% 60%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 80%, rgba(30, 136, 229, 0.12) 0%, transparent 50%);
+        animation: drift 30s infinite ease-in-out;
+    }
+
+    @keyframes drift {
+        0%, 100% { transform: translateX(0) translateY(0); }
+        50% { transform: translateX(30%) translateY(-10%); }
+    }
+
+    /* Floating particles */
+    .particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: rgba(0, 255, 255, 0.3);
+        border-radius: 50%;
+        animation: float-up 15s infinite ease-in;
+    }
+
+    .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 25%; animation-delay: 2s; }
+    .particle:nth-child(3) { left: 40%; animation-delay: 4s; }
+    .particle:nth-child(4) { left: 60%; animation-delay: 1s; }
+    .particle:nth-child(5) { left: 75%; animation-delay: 3s; }
+    .particle:nth-child(6) { left: 90%; animation-delay: 5s; }
+
+    @keyframes float-up {
+        0% {
+            bottom: -10%;
+            opacity: 0;
+            transform: translateX(0);
+        }
+        10% {
+            opacity: 0.6;
+        }
+        90% {
+            opacity: 0.3;
+        }
+        100% {
+            bottom: 110%;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+    }
+
+    /* Header Navigation */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: rgba(0, 31, 63, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0, 255, 255, 0.1);
+    }
+
+    .logo {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 2rem;
+        letter-spacing: 3px;
+        color: var(--neon-cyan);
+        text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: var(--shark-silver);
+        text-decoration: none;
+        font-weight: 400;
+        transition: all 0.3s;
+        position: relative;
+    }
+
+    .nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--neon-cyan);
+        transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+        color: var(--neon-cyan);
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8rem 5% 4rem;
+        position: relative;
+        z-index: 10;
+    }
+
+    .hero-content {
+        text-align: center;
+        max-width: 1000px;
+        animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .shark-icon {
+        font-size: 8rem;
+        margin-bottom: 1rem;
+        filter: drop-shadow(0 0 30px rgba(0, 255, 255, 0.5));
+        animation: swim 6s ease-in-out infinite;
+    }
+
+    @keyframes swim {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        25% { transform: translateX(20px) rotate(5deg); }
+        75% { transform: translateX(-20px) rotate(-5deg); }
+    }
+
+    h1 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(3rem, 8vw, 7rem);
+        line-height: 0.95;
+        letter-spacing: 4px;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--foam-white) 0%, var(--neon-cyan) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .tagline {
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        font-weight: 300;
+        color: var(--shark-silver);
+        margin-bottom: 3rem;
+        letter-spacing: 1px;
+    }
+
+    .cta-group {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        padding: 1.2rem 3rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        overflow: hidden;
+        font-family: 'Outfit', sans-serif;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--blood-red), #ff6b9d);
+        color: white;
+        box-shadow: 0 10px 30px rgba(255, 51, 102, 0.4);
+    }
+
+    .btn-primary::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.5s;
+    }
+
+    .btn-primary:hover::before {
+        left: 100%;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(255, 51, 102, 0.6);
+    }
+
+    .btn-secondary {
+        background: transparent;
+        color: var(--neon-cyan);
+        border: 2px solid var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+        background: var(--neon-cyan);
+        color: var(--ocean-deep);
+        transform: translateY(-3px);
+        box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    }
+
+    /* Features Section */
+    .features {
+        padding: 6rem 5%;
+        position: relative;
+        z-index: 10;
+    }
+
+    .section-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        text-align: center;
+        margin-bottom: 4rem;
+        letter-spacing: 3px;
+        color: var(--neon-cyan);
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        background: rgba(10, 77, 125, 0.3);
+        border: 1px solid rgba(0, 255, 255, 0.2);
+        padding: 2.5rem;
+        backdrop-filter: blur(10px);
+        transition: all 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(0, 255, 255, 0.1) 0%, transparent 100%);
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2);
+    }
+
+    .feature-card:hover::before {
+        opacity: 1;
+    }
+
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        letter-spacing: 2px;
+        color: var(--foam-white);
+    }
+
+    .feature-card p {
+        color: var(--shark-silver);
+        line-height: 1.6;
+        font-weight: 300;
+    }
+
+    /* Application Form Section */
+    .application {
+        padding: 6rem 5%;
+        position: relative;
+        z-index: 10;
+    }
+
+    .form-container {
+        max-width: 700px;
+        margin: 0 auto;
+        background: rgba(0, 31, 63, 0.6);
+        backdrop-filter: blur(20px);
+        padding: 3rem;
+        border: 2px solid rgba(0, 255, 255, 0.2);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .form-group {
+        margin-bottom: 2rem;
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--neon-cyan);
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        color: var(--foam-white);
+        font-family: 'Outfit', sans-serif;
+        font-size: 1rem;
+        transition: all 0.3s;
+    }
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .char-count {
+        text-align: right;
+        font-size: 0.85rem;
+        color: var(--shark-silver);
+        margin-top: 0.3rem;
+    }
+
+    .submit-btn {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .success-message {
+        display: none;
+        text-align: center;
+        padding: 1.5rem;
+        background: rgba(0, 255, 102, 0.2);
+        border: 2px solid #00ff66;
+        margin-top: 2rem;
+        color: #00ff66;
+        font-weight: 600;
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    .success-message.show {
+        display: block;
+    }
+
+    /* Footer */
+    footer {
+        padding: 3rem 5%;
+        text-align: center;
+        border-top: 1px solid rgba(0, 255, 255, 0.2);
+        position: relative;
+        z-index: 10;
+    }
+
+    footer p {
+        color: var(--shark-silver);
+        font-weight: 300;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+        font-size: 1.5rem;
+    }
+
+    .social-links a {
+        color: var(--shark-silver);
+        transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+        color: var(--neon-cyan);
+        transform: translateY(-3px);
+    }
+
+    /* Mobile Menu */
+    .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background: var(--neon-cyan);
+        transition: all 0.3s;
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            position: fixed;
+            top: 80px;
+            left: -100%;
+            width: 100%;
+            flex-direction: column;
+            background: rgba(0, 31, 63, 0.95);
+            padding: 2rem;
+            transition: left 0.3s;
+        }
+
+        .nav-links.active {
+            left: 0;
+        }
+
+        .menu-toggle {
+            display: flex;
+        }
+
+        .hero {
+            padding-top: 6rem;
+        }
+
+        .cta-group {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        .form-container {
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    /* Scroll indicator */
+    .scroll-indicator {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateX(-50%) translateY(0); }
+        50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    .scroll-indicator::before {
+        content: '↓';
+        font-size: 2rem;
+        color: var(--neon-cyan);
+    }
+</style>
+</head>
+<body>
+    <div class="water-bg"></div>
+    
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <nav>
+        <div class="logo">SHARK</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Why Join</a></li>
+            <li><a href="#apply">Apply Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="shark-icon">🦈</div>
+            <h1>SHARK CONTENT<br>CREATORS</h1>
+            <p class="tagline">Dominate the digital ocean. Join the apex predators of content creation.</p>
+            <div class="cta-group">
+                <a href="#apply" class="btn btn-primary">Join The Team</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section class="features" id="features">
+        <h2 class="section-title">Why Join Shark</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <h3>Premium Content</h3>
+                <p>Create cutting-edge content with access to professional tools, resources, and collaborative opportunities.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Rapid Growth</h3>
+                <p>Leverage our proven strategies and network to accelerate your channel's growth and reach millions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Revenue Share</h3>
+                <p>Fair compensation model with competitive revenue sharing and exclusive sponsorship opportunities.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Elite Network</h3>
+                <p>Connect with top creators, industry experts, and collaborate on groundbreaking projects.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Mentorship</h3>
+                <p>Learn from veterans who've built millions of followers and mastered the content game.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Creative Freedom</h3>
+                <p>Maintain your unique voice while getting support to amplify your creative vision.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="application" id="apply">
+        <h2 class="section-title">Apply Now</h2>
+        <div class="form-container">
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="name">Name / Channel Name *</label>
+                    <input type="text" id="name" required placeholder="Enter your name or channel">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="platform">Primary Platform *</label>
+                    <input type="text" id="platform" required placeholder="YouTube, TikTok, Instagram, etc.">
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Why do you want to join Shark? *</label>
+                    <textarea id="reason" required maxlength="500" placeholder="Tell us what drives you and what you hope to achieve..."></textarea>
+                    <div class="char-count"><span id="reasonCount">0</span>/500</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="portfolio">Portfolio / Links</label>
+                    <textarea id="portfolio" maxlength="300" placeholder="Share links to your work, channels, or social media..."></textarea>
+                    <div class="char-count"><span id="portfolioCount">0</span>/300</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-btn">Submit Application</button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                ✓ Application submitted! We'll review your application and get back to you within 48 hours.
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2026 Shark Content Creators. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#" title="YouTube">📺</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Discord">💬</a>
+        </div>
+    </footer>
+
+    <script>
+        // Character counters
+        document.getElementById('reason').addEventListener('input', function() {
+            document.getElementById('reasonCount').textContent = this.value.length;
+        });
+
+        document.getElementById('portfolio').addEventListener('input', function() {
+            document.getElementById('portfolioCount').textContent = this.value.length;
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        const webhookURL = "https://discord.com/api/webhooks/YOUR_WEBHOOK_HERE";
+        
+        document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const successMsg = document.getElementById('successMessage');
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                platform: document.getElementById('platform').value,
+                reason: document.getElementById('reason').value,
+                portfolio: document.getElementById('portfolio').value
+            };
+
+            // Disable button
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Create Discord payload
+            const payload = {
+                embeds: [{
+                    title: "🦈 New Shark Application",
+                    color: 0x00ffff,
+                    fields: [
+                        {
+                            name: "Name/Channel",
+                            value: formData.name,
+                            inline: true
+                        },
+                        {
+                            name: "Email",
+                            value: formData.email,
+                            inline: true
+                        },
+                        {
+                            name: "Platform",
+                            value: formData.platform,
+                            inline: true
+                        },
+                        {
+                            name: "Why Join",
+                            value: formData.reason
+                        },
+                        {
+                            name: "Portfolio",
+                            value: formData.portfolio || "Not provided"
+                        }
+                    ],
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            try {
+                await fetch(webhookURL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                // Show success message
+                successMsg.classList.add('show');
+                this.reset();
+                document.getElementById('reasonCount').textContent = '0';
+                document.getElementById('portfolioCount').textContent = '0';
+
+                // Scroll to success message
+                successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMsg.classList.remove('show');
+                }, 5000);
+
+            } catch (error) {
+                alert('Something went wrong. Please try again or contact us directly.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Application';
+            }
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
